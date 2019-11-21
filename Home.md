@@ -1,4 +1,8 @@
+# schemato
+
 A database migration management tool.
+
+***
 
 `schemato` was designed for use in application containers that depend on an external PostgreSQL database. There are a number of considerations for such an application:
 
