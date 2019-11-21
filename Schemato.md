@@ -1,8 +1,6 @@
-# schemato
-
 A database migration management tool.
 
-`schemato` was designed for use in containerized applications that depend on an external PostgreSQL database. There are a number of considerations for such an application:
+`schemato` was designed for use in application containers that depend on an external PostgreSQL database. There are a number of considerations for such an application:
 
 - The application and the PostgreSQL server may be initializing at the same time.
 - The database used by the application may or may not have been created.
@@ -16,8 +14,8 @@ While some of these considerations are solved by ORM frameworks, some applicatio
 
 The behavior of `schemato` is as follows:
 
-1. The directory provided by the `-s` option is searched for files whose name consists of four digits and the suffix `.sql`. Each file's name is converted to a version number.
-1. A connection to the PostgreSQL server is initiated within a retry loop, without an explicit database name. A finite number of attempts is made before giving up.
+1. The directory provided by the `-s` option is searched for files whose name consists of four digits and the suffix `.sql` (for example, `0001.sql`). Each file's name is converted to a version number.
+1. A connection to the PostgreSQL server is initiated within a retry loop, without an explicit database name. A finite number of attempts is made before giving up. This allows the database server time to initialize and become ready to accept connections if it has been started at the same time as the application.
 1. Once connected, an advisory lock is obtained and a check for the database is made. If the database does not exist, it is created.
 1. The anonymous connection is dropped and a new connection is made, this time to the target database.
 1. The advisory lock is obtained.
